@@ -1,0 +1,91 @@
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import React from 'react';
+import { Text } from 'react-native';
+import { BookingScreen } from '../screens/employer/BookingScreen';
+import { HomeScreen } from '../screens/employer/HomeScreen';
+import { MyBookingsScreen } from '../screens/employer/MyBookingsScreen';
+import { PaymentScreen } from '../screens/employer/PaymentScreen';
+import { ProfileScreen } from '../screens/employer/ProfileScreen';
+import { RatingScreen } from '../screens/employer/RatingScreen';
+import { WorkerProfileScreen } from '../screens/employer/WorkerProfileScreen';
+import { WorkerSearchScreen } from '../screens/employer/WorkerSearchScreen';
+import { colors } from '../utils/theme';
+import { EmployerStackParamList } from './types';
+
+const Stack = createNativeStackNavigator<EmployerStackParamList>();
+const Tab = createBottomTabNavigator();
+
+const HomeStack = () => (
+  <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Screen name="Home" component={HomeScreen} />
+    <Stack.Screen name="WorkerSearch" component={WorkerSearchScreen} />
+    <Stack.Screen name="WorkerProfile" component={WorkerProfileScreen} />
+    <Stack.Screen name="Booking" component={BookingScreen} />
+    <Stack.Screen name="Payment" component={PaymentScreen} />
+    <Stack.Screen name="Rating" component={RatingScreen} />
+  </Stack.Navigator>
+);
+
+const SearchStack = () => (
+  <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Screen name="WorkerSearch" component={WorkerSearchScreen} />
+    <Stack.Screen name="WorkerProfile" component={WorkerProfileScreen} />
+    <Stack.Screen name="Booking" component={BookingScreen} />
+    <Stack.Screen name="Payment" component={PaymentScreen} />
+    <Stack.Screen name="Rating" component={RatingScreen} />
+  </Stack.Navigator>
+);
+
+const BookingsStack = () => (
+  <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Screen name="MyBookings" component={MyBookingsScreen} />
+    <Stack.Screen name="Payment" component={PaymentScreen} />
+    <Stack.Screen name="Rating" component={RatingScreen} />
+  </Stack.Navigator>
+);
+
+export const EmployerNavigator = () => {
+  return (
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.gray[600],
+      }}
+    >
+      <Tab.Screen 
+        name="HomeTab" 
+        component={HomeStack}
+        options={{
+          tabBarLabel: 'Home',
+          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>🏠</Text>,
+        }}
+      />
+      <Tab.Screen 
+        name="SearchTab" 
+        component={SearchStack}
+        options={{
+          tabBarLabel: 'Search',
+          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>🔍</Text>,
+        }}
+      />
+      <Tab.Screen 
+        name="BookingsTab" 
+        component={BookingsStack}
+        options={{
+          tabBarLabel: 'Bookings',
+          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>📋</Text>,
+        }}
+      />
+      <Tab.Screen 
+        name="ProfileTab" 
+        component={ProfileScreen}
+        options={{
+          tabBarLabel: 'Profile',
+          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>👤</Text>,
+        }}
+      />
+    </Tab.Navigator>
+  );
+}; 
